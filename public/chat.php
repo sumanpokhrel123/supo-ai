@@ -44,8 +44,18 @@ $userMessage = trim($input['message']);
 // ApiFreeLLM API URL
 $apiUrl = "https://apifreellm.com/api/v1/chat";
 
-// Your API key
-$apiKey = "apf_h97x21c1d3ivcuof1qq9ynls";
+// Your API key from environment variable (Render)
+$apiKey = getenv("API_KEY");
+
+// If API key is missing
+if (!$apiKey) {
+    http_response_code(500);
+    echo json_encode([
+        "status" => "error",
+        "message" => "API_KEY is missing in environment variables."
+    ]);
+    exit;
+}
 
 // Initialize cURL
 $ch = curl_init($apiUrl);
